@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>My Project</title>
+    <meta
+      name="description"
+      content="My Project — curated showcase of live web apps, AI platforms, dashboards, and websites."
+    />
+    <meta property="og:title" content="My Project" />
+    <meta
+      property="og:description"
+      content="Curated showcase of 10 live projects with smart AI filtering and interactive previews."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0d'/%3E%3Cpath d='M16 7l2.2 6.8L25 16l-6.8 2.2L16 25l-2.2-6.8L7 16l6.8-2.2L16 7z' fill='%23fff'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Main Showcase: No Header Bar, Straight to My Project -->
+    <main id="top">
+      <section class="works-section" aria-labelledby="worksHeading">
+        <div class="container">
+          <div class="works-head">
+            <div class="works-title-group">
+              <div class="works-title-row">
+                <span class="works-icon-badge" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="2" />
+                    <rect x="14" y="3" width="7" height="7" rx="2" />
+                    <rect x="14" y="14" width="7" height="7" rx="2" />
+                    <rect x="3" y="14" width="7" height="7" rx="2" />
+                  </svg>
+                </span>
+                <h1 class="works-title" id="worksHeading">My Project</h1>
+              </div>
+              <span class="works-live-pill">
+                <span class="status-pulse" aria-hidden="true"></span>
+                <span>10 Live Websites &amp; Apps</span>
+              </span>
+            </div>
+
+            <div class="works-controls">
+              <div class="view-switch" role="group" aria-label="Layout view">
+                <button type="button" class="view-btn active" data-view="grid" aria-pressed="true" aria-label="Gallery view">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                  </svg>
+                  <span>Gallery</span>
+                </button>
+                <button type="button" class="view-btn" data-view="index" aria-pressed="false" aria-label="Index view">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="4" y1="6" x2="20" y2="6" />
+                    <line x1="4" y1="12" x2="20" y2="12" />
+                    <line x1="4" y1="18" x2="20" y2="18" />
+                  </svg>
+                  <span>Index</span>
+                </button>
+              </div>
+
+              <button
+                type="button"
+                class="icon-btn"
+                id="themeToggle"
+                aria-label="Toggle dark mode"
+                title="Toggle light / dark theme"
+              >
+                <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+                <svg id="themeIconSun" style="display: none;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                </svg>
+              </button>
+
+              <button type="button" class="btn-ai-trigger" id="openAiBtn" aria-label="Open AI Assistant" title="Ask AI (⌘K)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2l2.1 6.4L20.5 10.5l-6.4 2.1L12 19l-2.1-6.4L3.5 10.5l6.4-2.1L12 2z" />
+                </svg>
+                <span>Ask AI</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Clean Inline AI Search Bar (Filter pills removed) -->
+          <div class="search-bar-row">
+            <div class="ai-inline-search" id="inlineSearchWrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3z" />
+                <path d="M19 16l.7 1.8L21.5 18.5l-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7L19 16z" />
+              </svg>
+              <input
+                type="search"
+                id="aiSearchInput"
+                class="ai-inline-input"
+                placeholder="Search projects with AI (e.g. dashboard, Nagpur, dairy)…"
+                aria-label="Search projects with natural language"
+                autocomplete="off"
+              />
+              <span class="search-kbd" aria-hidden="true">⌘K</span>
+              <button type="button" class="ai-clear-btn" id="clearSearchBtn" aria-label="Clear search">✕</button>
+            </div>
+          </div>
+
+          <!-- Contextual AI Filter Banner -->
+          <div class="ai-banner" id="aiBanner" role="status" aria-live="polite">
+            <div class="ai-banner-left">
+              <span class="ai-badge-dot" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2l2.1 6.4L20.5 10.5l-6.4 2.1L12 19l-2.1-6.4L3.5 10.5l6.4-2.1L12 2z" />
+                </svg>
+              </span>
+              <span id="aiBannerText"></span>
+            </div>
+            <button type="button" class="ai-banner-reset" id="resetFiltersBtn">Reset</button>
+          </div>
+
+          <!-- Projects Gallery Grid -->
+          <div class="works-grid" id="worksGrid" aria-live="polite"></div>
+
+          <!-- Empty State -->
+          <div class="empty-state" id="emptyState">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="opacity: 0.5;">
+              <circle cx="11" cy="11" r="8" />
+              <path d="M21 21l-4.3-4.3" />
+            </svg>
+            <h3>No matching projects</h3>
+            <p>Try a keyword like "Nagpur", "dashboard", "WhatsApp", or "coffee".</p>
+            <button type="button" class="btn-primary" id="emptyResetBtn">Show all 10 projects</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Contact Footer: Instagram (with hover DM popup ONLY here), Phone & Gmail -->
+    <footer class="site-footer" aria-label="Contact">
+      <div class="container footer-inner">
+        <span class="footer-brand">Let’s build your website</span>
+
+        <div class="footer-contacts">
+          <!-- Main Portfolio with hover/focus popup -->
+          <div class="ig-popover-wrap">
+            <div class="ig-hover-popup main-hover-popup" role="tooltip" id="mainPortfolioTip">
+              <span class="ig-popup-badge main-popup-badge">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+                Main Portfolio
+              </span>
+              <strong>Main website for all</strong>
+              <span>Click here — all websites are inside →</span>
+            </div>
+
+            <a
+              href="https://websitelink.cc.cd/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-pill contact-main"
+              aria-describedby="mainPortfolioTip"
+            >
+              <span class="main-icon" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+              </span>
+              <span>Main Portfolio</span>
+            </a>
+          </div>
+
+          <!-- Instagram with hover/focus popup -->
+          <div class="ig-popover-wrap">
+            <div class="ig-hover-popup" role="tooltip" id="igHoverTip">
+              <span class="ig-popup-badge">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2l2.1 6.4L20.5 10.5l-6.4 2.1L12 19l-2.1-6.4L3.5 10.5l6.4-2.1L12 2z" />
+                </svg>
+                Interested?
+              </span>
+              <strong>Want a website like these?</strong>
+              <span>Click &amp; DM on Instagram →</span>
+            </div>
+
+            <a
+              href="https://www.instagram.com/sachin_xxiv/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-pill contact-ig"
+              aria-describedby="igHoverTip"
+            >
+              <span class="ig-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+              </span>
+              <span>@sachin_xxiv</span>
+            </a>
+          </div>
+
+          <!-- Phone -->
+          <a href="tel:+919168727315" class="contact-pill" aria-label="Call +91 91687 27315">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <span>+91 91687 27315</span>
+          </a>
+
+          <!-- Gmail -->
+          <a href="mailto:sachinbandebuche@gmail.com" class="contact-pill" aria-label="Email sachinbandebuche@gmail.com">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+            <span>sachinbandebuche@gmail.com</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Case Study & Multi-Screenshot Modal -->
+    <div class="modal-backdrop" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="caseTitle" aria-hidden="true">
+      <div class="modal-panel">
+        <div class="modal-topbar">
+          <div class="browser-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="url-bar">
+            <span class="url-bar-text" id="caseUrlBar">https://...</span>
+            <button type="button" class="url-copy-btn" id="caseCopyBtn" title="Copy live link" aria-label="Copy live link">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+            </button>
+          </div>
+          <div class="modal-top-actions">
+            <button type="button" class="modal-close" id="caseCloseBtn" aria-label="Close modal">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M18 6L6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="modal-body">
+          <div class="case-preview-pane">
+            <div class="case-screenshot-wrap" id="caseScreenshotWrap"></div>
+            <div class="case-gallery-meta" id="caseGalleryMeta"></div>
+            <div class="case-thumbs" id="caseThumbs" aria-label="Dashboard screenshots"></div>
+            <div class="case-nav-row">
+              <button type="button" class="btn-nav-sm" id="casePrevBtn">
+                ← Prev Project
+              </button>
+              <span class="case-counter" id="caseIndexLabel">1 / 10</span>
+              <button type="button" class="btn-nav-sm" id="caseNextBtn">
+                Next Project →
+              </button>
+            </div>
+          </div>
+
+          <div class="case-info-pane">
+            <div class="case-header">
+              <div class="case-avatar" id="caseAvatar"></div>
+              <div style="min-width: 0;">
+                <h2 class="case-title" id="caseTitle">Project</h2>
+                <div class="case-live-line">
+                  <span class="status-pulse" aria-hidden="true" style="width:6px;height:6px;"></span>
+                  <span id="caseMetaLine">Live · 2026</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="case-tags" id="caseTags"></div>
+            <p class="case-desc" id="caseDesc"></p>
+
+            <div>
+              <div class="case-section-label">Key Capabilities</div>
+              <ul class="case-highlights" id="caseHighlights"></ul>
+            </div>
+
+            <div class="ai-insight-box">
+              <div class="ai-insight-box-head">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2l2.1 6.4L20.5 10.5l-6.4 2.1L12 19l-2.1-6.4L3.5 10.5l6.4-2.1L12 2z" />
+                </svg>
+                <span>AI Architecture Insight</span>
+              </div>
+              <p id="caseAiInsight"></p>
+            </div>
+
+            <div class="case-cta-row">
+              <a href="#" target="_blank" rel="noopener noreferrer" class="btn-primary" id="caseLiveCta">
+                <span>Visit Live Site</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7M7 7h10v10" />
+                </svg>
+              </a>
+              <button type="button" class="btn-secondary" id="caseAskAiBtn">
+                Ask AI
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Assistant Modal (⌘K) -->
+    <div class="modal-backdrop" id="aiModal" role="dialog" aria-modal="true" aria-labelledby="aiModalHeading" aria-hidden="true">
+      <div class="modal-panel ai-panel">
+        <div class="ai-head">
+          <div class="ai-head-title">
+            <div class="ai-head-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2l2.1 6.4L20.5 10.5l-6.4 2.1L12 19l-2.1-6.4L3.5 10.5l6.4-2.1L12 2z" />
+              </svg>
+            </div>
+            <div>
+              <strong id="aiModalHeading">AI Assistant</strong>
+              <span id="aiEngineMode">Instant local AI engine · Optional live API key</span>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
+            <button type="button" class="icon-btn" id="aiSettingsToggle" title="Optional: Connect your own Gemini or OpenAI API key" aria-label="AI API Settings" style="width: 34px; height: 34px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              </svg>
+            </button>
+            <button type="button" class="modal-close" id="aiCloseBtn" aria-label="Close AI Assistant">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M18 6L6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Optional BYOK Live LLM Drawer -->
+        <div class="ai-settings-bar" id="aiSettingsBar">
+          <div style="color: var(--ink-2);">
+            <strong>Optional Live LLM Mode</strong> — Stored only in your browser's localStorage.
+          </div>
+          <div class="ai-settings-row">
+            <select id="aiProviderSelect" aria-label="LLM Provider">
+              <option value="gemini">Google Gemini (gemini-2.0-flash)</option>
+              <option value="openai">OpenAI (gpt-4o-mini)</option>
+            </select>
+            <input type="password" id="aiApiKeyInput" placeholder="Paste API key (optional)…" autocomplete="off" />
+            <button type="button" class="btn-nav-sm" id="aiSaveKeyBtn" style="height: 36px;">Save</button>
+          </div>
+        </div>
+
+        <div class="ai-messages" id="aiMessages"></div>
+        <div class="ai-prompts" id="aiPrompts"></div>
+
+        <form class="ai-composer" id="aiForm">
+          <input
+            type="text"
+            id="aiInput"
+            placeholder="Ask about any project or filter the list…"
+            autocomplete="off"
+          />
+          <button type="submit" class="ai-send-btn" aria-label="Send message">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 2L11 13" />
+              <path d="M22 2l-7 20-4-9-9-4 20-7z" />
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./data/projects.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
