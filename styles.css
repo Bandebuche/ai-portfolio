@@ -276,7 +276,7 @@ a {
 .works-section {
   position: relative;
   padding-top: clamp(32px, 5vw, 60px);
-  padding-bottom: clamp(52px, 7vw, 88px);
+  padding-bottom: clamp(128px, 14vw, 152px);
 }
 
 .works-section::before {
@@ -1137,6 +1137,35 @@ a {
   opacity: 1;
   visibility: visible;
   transform: translateX(-50%) translateY(0) scale(1);
+}
+
+/* Always-live gently bouncing popup for Instagram (desktop & mobile) */
+@keyframes igFloatBob {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-8px);
+  }
+}
+
+.ig-always-live .ig-live-popup {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  cursor: pointer;
+  animation: igFloatBob 2.6s ease-in-out infinite;
+  text-decoration: none;
+}
+
+.ig-always-live .ig-live-popup:hover {
+  animation-play-state: paused;
+  transform: translateX(-50%) translateY(-4px) scale(1.02);
+}
+
+/* Keep Main Portfolio hover popup above the live Instagram popup height if both appear */
+.main-hover-popup {
+  z-index: 60;
 }
 
 .ig-popup-badge {
@@ -2142,6 +2171,7 @@ a {
     justify-content: center;
     width: 100%;
     position: relative;
+    margin-top: 104px;
   }
 
   .contact-pill {
@@ -2156,13 +2186,47 @@ a {
   }
 
   .ig-popover-wrap {
+    position: relative;
+  }
+
+  .ig-always-live .ig-live-popup {
+    left: auto;
+    right: -4px;
+    bottom: calc(100% + 14px);
+    width: min(238px, calc(100vw - 32px));
+    transform: translateY(0);
+    animation-name: igFloatBobMobile;
+  }
+
+  .ig-always-live .ig-live-popup:hover {
+    animation-play-state: paused;
+    transform: translateY(-4px) scale(1.02);
+  }
+
+  .ig-always-live .ig-live-popup::after {
+    left: auto;
+    right: 60px;
+    transform: none;
+  }
+
+  /* Keep Main Portfolio hover popup anchored cleanly inside mobile viewport */
+  .ig-popover-wrap:not(.ig-always-live) {
     position: static;
   }
 
-  .ig-hover-popup {
+  .main-hover-popup {
     left: 50%;
     bottom: calc(100% + 12px);
-    width: min(260px, calc(100vw - 32px));
+    width: min(244px, calc(100vw - 32px));
+  }
+
+  @keyframes igFloatBobMobile {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-7px);
+    }
   }
 
   /* Mobile bottom-sheet style modals */
