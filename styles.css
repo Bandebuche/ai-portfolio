@@ -2165,17 +2165,24 @@ a {
   }
 
   .works-title-row {
-    gap: 10px;
+    gap: 8px;
+    min-width: 0;
   }
 
   .works-title {
-    font-size: 25px;
+    font-size: 21px;
+    white-space: nowrap;
   }
 
   .works-icon-badge {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+  }
+
+  .works-icon-badge svg {
+    width: 15px;
+    height: 15px;
   }
 
   .works-controls {
