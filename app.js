@@ -824,6 +824,34 @@
     handleAiQuery(el.aiInput.value);
   });
 
+  // ─── Floating WhatsApp Widget ────────────────────────────────────────────
+  const waFabBtn = document.getElementById('waFabBtn');
+  const waCard = document.getElementById('waCard');
+  const waCloseBtn = document.getElementById('waCloseBtn');
+
+  function setWaOpen(open) {
+    if (!waCard || !waFabBtn) return;
+    waCard.classList.toggle('open', open);
+    waCard.setAttribute('aria-hidden', String(!open));
+    waFabBtn.setAttribute('aria-expanded', String(open));
+  }
+
+  waFabBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setWaOpen(!waCard.classList.contains('open'));
+  });
+
+  waCloseBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setWaOpen(false);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (waCard?.classList.contains('open') && !e.target.closest('#waWidget')) {
+      setWaOpen(false);
+    }
+  });
+
   // ─── Global Keyboard Shortcuts ───────────────────────────────────────────
   document.addEventListener('keydown', (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -836,6 +864,7 @@
     if (e.key === 'Escape') {
       hideModal(el.caseModal);
       hideModal(el.aiModal);
+      setWaOpen(false);
       return;
     }
 

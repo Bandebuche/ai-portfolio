@@ -1899,6 +1899,173 @@ a {
   min-width: 150px;
 }
 
+.btn-wa-top {
+  background: #25d366;
+  border-color: #25d366;
+  color: #ffffff;
+  box-shadow: 0 6px 16px -6px rgba(37, 211, 102, 0.55);
+}
+
+.btn-wa-top:hover {
+  background: #20bd5a;
+  border-color: #20bd5a;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* ─── Floating WhatsApp Widget (Bottom-Right) ────────────────────────────── */
+.wa-widget {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right, 0px));
+  bottom: max(18px, env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.wa-fab {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 12px 28px -8px rgba(37, 211, 102, 0.65), 0 4px 10px -4px rgba(0, 0, 0, 0.2);
+  transition: transform 0.22s var(--ease-out), background-color 0.2s ease, box-shadow 0.22s ease;
+}
+
+.wa-fab:hover {
+  background: #1fb857;
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 16px 34px -8px rgba(37, 211, 102, 0.72), 0 6px 14px -4px rgba(0, 0, 0, 0.24);
+}
+
+.wa-card {
+  width: 268px;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-modal);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px) scale(0.96);
+  transform-origin: bottom right;
+  pointer-events: none;
+  transition: opacity 0.2s var(--ease-out), transform 0.24s var(--ease-out), visibility 0.2s ease;
+}
+
+.wa-card.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.wa-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wa-card-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.wa-card-head strong {
+  display: block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.wa-card-head span {
+  display: block;
+  font-size: 11.5px;
+  color: var(--ink-3);
+  margin-top: 1px;
+}
+
+.wa-card-close {
+  margin-left: auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--bg-subtle);
+  color: var(--ink-2);
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.wa-card-close:hover {
+  background: var(--line);
+  color: var(--ink);
+}
+
+.wa-number-box {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
+}
+
+.wa-number-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+  margin-bottom: 2px;
+}
+
+.wa-number-text {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+.wa-send-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  background: #25d366;
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.wa-send-cta:hover {
+  background: #1fb857;
+  transform: translateY(-1px);
+}
+
 /* ─── Toast ──────────────────────────────────────────────────────────────── */
 .toast {
   position: fixed;
@@ -2001,19 +2168,44 @@ a {
     gap: 10px;
   }
 
+  .works-title {
+    font-size: 25px;
+  }
+
   .works-icon-badge {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
     border-radius: 10px;
   }
 
-  .works-icon-badge svg {
-    width: 17px;
-    height: 17px;
+  .works-controls {
+    gap: 5px;
   }
 
-  .works-title {
-    font-size: 28px;
+  .btn-wa-top,
+  .icon-btn,
+  .btn-ai-trigger {
+    width: 32px;
+    height: 32px;
+  }
+
+  .view-btn {
+    width: 30px;
+    height: 26px;
+  }
+
+  .wa-fab {
+    width: 50px;
+    height: 50px;
+  }
+
+  .wa-widget {
+    right: 14px;
+    bottom: max(14px, env(safe-area-inset-bottom, 0px));
+  }
+
+  .site-footer {
+    padding-bottom: max(84px, calc(env(safe-area-inset-bottom, 0px) + 74px));
   }
 
   .works-live-pill {
