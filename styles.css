@@ -1055,16 +1055,6 @@ a {
   color: var(--bg);
 }
 
-.main-popup-badge {
-  background: rgba(255, 255, 255, 0.16);
-  color: #ffffff;
-}
-
-[data-theme="dark"] .main-popup-badge {
-  background: rgba(9, 9, 11, 0.12);
-  color: #09090b;
-}
-
 .ig-icon {
   width: 26px;
   height: 26px;
@@ -1161,11 +1151,6 @@ a {
 .ig-always-live .ig-live-popup:hover {
   animation-play-state: paused;
   transform: translateX(-50%) translateY(-4px) scale(1.02);
-}
-
-/* Keep Main Portfolio hover popup above the live Instagram popup height if both appear */
-.main-hover-popup {
-  z-index: 60;
 }
 
 .ig-popup-badge {
@@ -2207,17 +2192,6 @@ a {
     left: auto;
     right: 60px;
     transform: none;
-  }
-
-  /* Keep Main Portfolio hover popup anchored cleanly inside mobile viewport */
-  .ig-popover-wrap:not(.ig-always-live) {
-    position: static;
-  }
-
-  .main-hover-popup {
-    left: 50%;
-    bottom: calc(100% + 12px);
-    width: min(244px, calc(100vw - 32px));
   }
 
   @keyframes igFloatBobMobile {
